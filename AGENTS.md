@@ -8,7 +8,7 @@
 
 | Component | Version | Constraint |
 |-----------|---------|------------|
-| C++ Standard | C++23 | `cxx_std_23` via `nsb_standard_flags` |
+| C++ Standard | C++23 | `cxx_std_23` via `global_compile_options` |
 | CMake | ≥3.31.5 | `cmake_minimum_required(VERSION 3.31.5)` |
 | Boost | 1.88.0 | `find_package(Boost 1.88.0 EXACT REQUIRED)` |
 | GoogleTest | 1.17.0 | `find_package(GTest 1.17.0 EXACT REQUIRED)` |

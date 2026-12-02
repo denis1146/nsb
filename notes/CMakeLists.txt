@@ -48,9 +48,7 @@ STATIC
 
 target_link_libraries(notes_lib
 PRIVATE
-  nsb_standard_flags
-  nsb_compile_options_for_dev
-  nsb_ext_boost
+  boost
   libs
 )
 
@@ -66,7 +64,5 @@ add_executable(notes
 
 target_link_libraries(notes
 PRIVATE
-  nsb_standard_flags
-  nsb_compile_options_for_dev
   notes_lib
 )

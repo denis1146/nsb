@@ -20,10 +20,7 @@ add_library(libs STATIC
 )
 target_link_libraries(libs
 PRIVATE
-  nsb_standard_flags
-  nsb_compile_options
-  # nsb_compile_options_for_dev
-  nsb_ext_boost
+  boost
 )
 if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
 target_link_libraries(libs
@@ -57,10 +54,7 @@ PRIVATE
 )
 target_link_libraries(libs_testing
 PRIVATE
-  nsb_standard_flags
-  nsb_compile_options
-  # nsb_compile_options_for_dev
-  nsb_ext_gtest
+  gtest
   libs
 )
 
