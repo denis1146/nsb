@@ -11,7 +11,7 @@ target_compile_options(global_compile_options INTERFACE
     -Wextra                                       # Enable extra warnings not covered by -Wall
     -Wformat=2                                    # Check printf/scanf format strings strictly
     -Wunused                                      # Warn about unused variables, functions, and parameters
-    $<$<CONFIG:Release>:-Werror>                  # Treat warnings as errors in Release
+    $<$<CONFIG:Release>:-Werror>                  # Treat warnings as errors
     $<IF:$<BOOL:${NSB_CI_BUILD}>,-g0,-g2>         # Strip debug info on CI (-g0), keep locally (-g2)
   >>
 )

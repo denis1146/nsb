@@ -7,9 +7,13 @@ set(CMAKE_VS_DEBUGGER_ENVIRONMENT "PATH=%PATH%;")
 set(msvc_cxx "$<COMPILE_LANG_AND_ID:CXX,MSVC>")
 target_compile_options(global_compile_options INTERFACE
   $<${msvc_cxx}:$<BUILD_INTERFACE:
-    /MP                                          # Enable parallel compilation
-    /EHsc                                        # Enable standard C++ exceptions
-    /W4                                          # Enable high warning level
+    /MP                                           # Enable parallel compilation
+    /EHsc                                         # Enable standard C++ exceptions
+    /W4                                           # Enable high warning level
+                                                  # (eq to -Wall -Wextra -Wunused)
+    /permissive-                                  # Enforce strict ISO C++ compliance,
+                                                  # disable MS extensions (eq to -pedantic)
+#    /WX                                           # Treat warnings as errors (eq to -Werror)
   >>
 )
 
@@ -22,4 +26,9 @@ target_link_options(global_compile_options INTERFACE
     $<$<CONFIG:Release>:/INCREMENTAL:NO>          # Disable incremental linking
                                                   # (required for /OPT:REF to take effect)
   >>
+)
+
+target_compile_definitions(global_compile_options INTERFACE
+  NOMINMAX
+  WIN32_LEAN_AND_MEAN
 )
