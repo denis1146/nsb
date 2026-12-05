@@ -1,0 +1,27 @@
+function(print_options)
+    if(ARGC GREATER 0)
+        set(prefix_ "${ARGV0}")
+    else()
+        set(prefix_ "${CMAKE_PROJECT_NAME}")
+    endif()
+
+    message(STATUS "--------------------------------------------------")
+    message(STATUS "=== ${prefix_} Options ===")
+
+    string(TOUPPER "${prefix_}" prefix_)
+
+    get_cmake_property(vars_ CACHE_VARIABLES)
+    list(SORT vars_)
+
+    foreach(var_ IN LISTS vars_)
+        string(TOUPPER "${var_}" var_upper_)
+        if(var_upper_ MATCHES "^${prefix_}")
+            get_property(type_ CACHE ${var_} PROPERTY TYPE)
+            if(type_ STREQUAL "BOOL")
+                get_property(help_ CACHE ${var_} PROPERTY HELPSTRING)
+                message(STATUS "    ${var_} = ${${var_}} [ ${help_} ]")
+            endif()
+        endif()
+    endforeach()
+    message(STATUS "--------------------------------------------------")
+endfunction()

@@ -19,7 +19,7 @@ jobs:
     runs-on: >-
       ${{
         inputs.os == 'linux' && 'ubuntu-latest' ||
-        inputs.os == 'windows' && 'windows-latest' ||
+        inputs.os == 'windows' && 'windows-2022' ||
         inputs.os
       }}
     timeout-minutes: 25
@@ -36,12 +36,19 @@ jobs:
       - name: Run prebuild script
         if: inputs.prebuild
         run: ${{ inputs.prebuild }}
+        
+      - name: Setup cmake
+        uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: '3.31.5'
 
       - name: Use the cache-ext-libs action
         uses: ./.github/actions/cache-ext-libs
 
       - name: Configure CMake
-        run: cmake -B ./build -DCMAKE_BUILD_TYPE=Release
+        env:
+          CMAKE_GENERATOR: ${{inputs.os == 'windows' && 'Visual Studio 17 2022' || ''}}
+        run: cmake -B ./build -DCMAKE_BUILD_TYPE=Release -DNSB_CI_BUILD=ON
 
       - name: Build Project
         run: cmake --build ./build --config Release

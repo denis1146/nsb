@@ -192,7 +192,7 @@ public:
                               taskManager->removeTask(task);
                           }
                         });
-    } catch (const ThreadPoolAsio::ExecutorError& e) {
+    } catch (const ThreadPoolAsio::ExecutorError&) {
       tsk.reset();
     }
 
