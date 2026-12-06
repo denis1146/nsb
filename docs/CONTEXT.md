@@ -64,11 +64,11 @@
 
 - **Boost 1.88.0** (required)
   - Found at: `${CMAKE_SOURCE_DIR}/ext_libs/boost_1_88_0`
-  - Linked via `nsb_ext_boost` targets
+  - Linked via `boost` targets
 - **GoogleTest 1.17.0** (required)
   - Found at: `${CMAKE_SOURCE_DIR}/ext_libs/gtest_1_17_0`
-  - Linked via `nsb_ext_gtest` target
-- Common target `nsb_ext_all_libs` combines Boost and GoogleTest
+  - Linked via `gtest` target
+- Common target `ext_libs` combines Boost and GoogleTest
 
 ## 🧠 Key Coding Instructions and Rules
 
@@ -103,7 +103,7 @@
 - **IDE:** VS Code (settings in `.vscode/`)
 - **Code quality:**
   - clang-format (automatic formatting)
-  - Static analysis via compiler warnings (enabled in `nsb_compile_options`)
+  - Static analysis via compiler warnings (enabled in `global_compile_options`)
 - **Testing:** GoogleTest
 - **Scripts:**
   - `gen.sh` and `gen_clang.sh` for configuration generation

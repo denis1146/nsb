@@ -45,7 +45,7 @@ std::pair<std::future<RetType>, ITask::Function> makeFutureFunction(F&& func, Ar
 
 class Task : public ITask, public std::enable_shared_from_this<Task> {
 public:
-  friend class SharedEnablerHelper<Task>;
+  friend struct SharedEnablerHelper<Task>;
   static std::shared_ptr<Task> makeTask(ITask::Function&& f)
   {
     return makeSharedEnabler<Task>(std::move(f));
@@ -139,7 +139,7 @@ public:
   TaskManagerAsio(const TaskManagerAsio&) = delete;
   TaskManagerAsio& operator=(const TaskManagerAsio&) = delete;
 
-  friend class SharedEnablerHelper<TaskManagerAsio>;
+  friend struct SharedEnablerHelper<TaskManagerAsio>;
   static std::shared_ptr<TaskManagerAsio> makeTaskManagerAsio(size_t threads)
   {
     return makeSharedEnabler<TaskManagerAsio>(threads);
@@ -192,7 +192,7 @@ public:
                               taskManager->removeTask(task);
                           }
                         });
-    } catch (const ThreadPoolAsio::ExecutorError& e) {
+    } catch (const ThreadPoolAsio::ExecutorError&) {
       tsk.reset();
     }
 

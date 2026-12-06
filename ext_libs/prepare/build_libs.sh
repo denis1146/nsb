@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# set -x
 
 basePath="$(cd "$(dirname "${0}")" && pwd)"
 targetLibs="${basePath}/.."
 tmpPath="${basePath}/tmp"
+ci="${1:-0}"
 linux="linux"
 
 raw_os=$(uname -s)
@@ -50,7 +52,7 @@ function gitClone {
   fi
 
   if test -d "${targetPath}";
-  then 
+  then
     echo "Found a catalog with ${targetPath}"
     return 0
   fi
@@ -92,9 +94,20 @@ function buildProject {
   mkdir -p "${buildPath}"
   cd "${buildPath}"
 
-  cmake -S ../ -B ./debug -DCMAKE_BUILD_TYPE=Debug -DCMAKE_DEBUG_POSTFIX=d
-  cmake -S ../ -B ./release -DCMAKE_BUILD_TYPE=Release
-  cmake --build ./debug --config Debug -- $buildOptions
+
+  generator=()
+  if [ $os != $linux ] && [ $ci == "1" ]
+  then
+    generator=(-G "Visual Studio 17 2022")
+  fi
+
+  if [ $ci != "1" ]
+  then
+    cmake "${generator[@]}" -S ../ -B ./debug -DCMAKE_BUILD_TYPE=Debug -DCMAKE_DEBUG_POSTFIX=d
+    cmake --build ./debug --config Debug -- $buildOptions
+  fi
+
+  cmake "${generator[@]}" -S ../ -B ./release -DCMAKE_BUILD_TYPE=Release
   cmake --build ./release --config Release -- $buildOptions
   cd "${currentPath}"
   return 0
@@ -114,7 +127,7 @@ function installProject {
   local force="${3:-0}"
 
   if [ $force -eq "1" ]
-  then 
+  then
     rm -rf "${installPath}"
   fi
 
@@ -125,11 +138,17 @@ function installProject {
   fi
 
   echo "${installPath}"
-  cmake --install "${projectBuildPath}/debug" --config Debug --prefix "${installPath}"
+  if [ $ci != "1" ]
+    then
+    cmake --install "${projectBuildPath}/debug" --config Debug --prefix "${installPath}"
+  fi
   cmake --install "${projectBuildPath}/release" --config Release --prefix "${installPath}"
   return 0
 }
 #####     ~Functions     #####
+
+echo $(cmake --version)
+echo $(cmake -G)
 
 # GTest
 gtest_1_17_0="gtest_1_17_0"
