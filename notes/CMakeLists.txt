@@ -48,10 +48,13 @@ STATIC
 
 target_link_libraries(notes_lib
 PRIVATE
-  nsb_standard_flags
-  nsb_compile_options_for_dev
-  nsb_ext_boost
+  boost
   libs
+)
+
+target_compile_options(notes_lib
+PRIVATE
+  $<$<CXX_COMPILER_ID:MSVC>:/wd4702>              # Disable warning C4702 (unreachable code)
 )
 
 target_include_directories(notes_lib
@@ -66,7 +69,5 @@ add_executable(notes
 
 target_link_libraries(notes
 PRIVATE
-  nsb_standard_flags
-  nsb_compile_options_for_dev
   notes_lib
 )

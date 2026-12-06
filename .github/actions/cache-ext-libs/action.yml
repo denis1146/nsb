@@ -21,8 +21,8 @@ runs:
         restore-keys: |
           ${{ runner.os }}-ext_libs-
           ${{ runner.os }}-
-    
+
     - name: 'Build external libraries'
       if: ${{ steps.cache-ext-libs.outputs.cache-hit != 'true' }}
-      run: bash -c ./ext_libs/prepare/build_libs.sh
+      run: bash ./ext_libs/prepare/build_libs.sh 1
       shell: bash

@@ -221,7 +221,14 @@ void Transformations::run()
 
     // 2
     char buf[100];
+#ifdef _WIN32
+    #pragma warning(push)
+    #pragma warning(disable : 4996) // Suppress MSVC warning C4996 for standard C sprintf()
+#endif
     std::sprintf(buf, "%i", 2);
+#ifdef _WIN32
+    #pragma warning(pop)
+#endif
     s = buf;
 
     // 3
