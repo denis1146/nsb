@@ -34,6 +34,11 @@ PRIVATE
   "./"
 )
 
+target_precompile_headers(libs
+  PRIVATE
+    <boost/asio.hpp>
+)
+
 add_executable(libs_testing
   "libs_testing/caches/caches_test.cpp"
   "libs_testing/containers/Array_test.cpp"

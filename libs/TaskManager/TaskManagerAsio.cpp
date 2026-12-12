@@ -1,6 +1,7 @@
 #include "TaskManagerAsio.hpp"
 
 #include <boost/asio.hpp>
+#include <future>
 #include <list>
 #include <optional>
 #include <stdexcept>
